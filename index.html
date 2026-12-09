@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>秋日銀杏並木 — 宮崎駿風格 WebGL 落葉展示</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Subtle painterly vignette & film grain overlay -->
+  <div class="ghibli-vignette" aria-hidden="true"></div>
+
+  <!-- Loading screen -->
+  <div id="loading-screen">
+    <div class="loading-card">
+      <div class="leaf-spinner">🍂</div>
+      <h1>秋日銀杏並木</h1>
+      <p>正在繪製水彩林蔭與金色落葉…</p>
+    </div>
+  </div>
+
+  <!-- Top-left title badge -->
+  <header id="title-overlay" class="ui-panel">
+    <div class="title-eyebrow">GHIBLI AUTUMN · WEBGL</div>
+    <h1>銀杏並木の午後</h1>
+    <p class="subtitle">拖曳旋轉視角 · 滑鼠輕拂可帶動微風落葉</p>
+  </header>
+
+  <!-- Toggle UI button -->
+  <button id="btn-toggle-ui" class="icon-btn" title="顯示 / 隱藏控制面板" aria-label="切換介面">
+    <span id="toggle-ui-icon">✦</span>
+  </button>
+
+  <!-- Bottom-right control panel -->
+  <aside id="control-panel" class="ui-panel">
+    <div class="panel-section">
+      <div class="section-label">鏡頭視角</div>
+      <div class="btn-group" id="camera-presets">
+        <button class="pill-btn active" data-preset="classic">經典並木</button>
+        <button class="pill-btn" data-preset="stroll">林蔭漫步</button>
+        <button class="pill-btn" data-preset="canopy">仰望樹冠</button>
+        <button class="pill-btn" data-preset="puddle">雨後倒影</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">光影氛圍</div>
+      <div class="btn-group" id="mood-presets">
+        <button class="pill-btn active" data-mood="overcast">雨後微光</button>
+        <button class="pill-btn" data-mood="afternoon">秋日暖陽</button>
+        <button class="pill-btn" data-mood="sunset">黃昏金霞</button>
+      </div>
+    </div>
+
+    <div class="panel-section sliders">
+      <label class="slider-row">
+        <span>微風強度</span>
+        <input type="range" id="slider-wind" min="0.1" max="2.5" step="0.05" value="0.9" />
+        <span class="val" id="val-wind">0.9</span>
+      </label>
+      <label class="slider-row">
+        <span>落葉密度</span>
+        <input type="range" id="slider-density" min="400" max="2400" step="100" value="1400" />
+        <span class="val" id="val-density">1400</span>
+      </label>
+    </div>
+
+    <div class="panel-actions">
+      <button id="btn-gust" class="primary-btn">🍃 吹起一陣秋風</button>
+    </div>
+  </aside>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
