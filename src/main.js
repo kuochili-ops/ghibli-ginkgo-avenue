@@ -243,6 +243,25 @@ document.getElementById('btn-toggle-ui').addEventListener('click', () => {
   document.body.classList.toggle('ui-hidden');
 });
 
+// NHK TV broadcast-style clock (HH:MM)
+const clockHoursEl = document.getElementById('clock-hours');
+const clockMinutesEl = document.getElementById('clock-minutes');
+
+function updateNhkClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  if (clockHoursEl && clockHoursEl.textContent !== hh) {
+    clockHoursEl.textContent = hh;
+  }
+  if (clockMinutesEl && clockMinutesEl.textContent !== mm) {
+    clockMinutesEl.textContent = mm;
+  }
+}
+
+updateNhkClock();
+setInterval(updateNhkClock, 1000);
+
 // Stop auto-stroll if user manually grabs OrbitControls
 controls.addEventListener('start', () => {
   camTransition = null;
