@@ -123,8 +123,43 @@ body.ui-hidden .ui-panel {
   transform: translateY(10px);
 }
 
+/* NHK TV broadcast-style top-left clock */
+.nhk-clock {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', 'Hiragino Maru Gothic ProN', sans-serif;
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  /* Classic NHK crisp broadcast outline + soft drop shadow for legibility on any sky/foliage */
+  -webkit-text-stroke: 1.5px rgba(34, 28, 22, 0.55);
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 6px rgba(24, 18, 12, 0.58),
+    0 0 18px rgba(24, 18, 12, 0.28);
+  pointer-events: none;
+}
+
+.nhk-clock .clock-colon {
+  margin: 0 0.04em;
+  transform: translateY(-0.06em);
+  animation: nhkColonPulse 2s ease-in-out infinite;
+}
+
+@keyframes nhkColonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
 #title-overlay {
-  top: 20px;
+  top: 96px;
   left: 20px;
   padding: 14px 20px;
 }
@@ -298,8 +333,13 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 @media (max-width: 640px) {
+  .nhk-clock {
+    top: 14px;
+    left: 14px;
+    font-size: 2.3rem;
+  }
   #title-overlay {
-    top: 12px;
+    top: 72px;
     left: 12px;
     padding: 10px 14px;
   }
