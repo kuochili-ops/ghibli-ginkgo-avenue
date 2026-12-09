@@ -6,7 +6,7 @@
   <title>秋日銀杏並木 — 宮崎駿風格 WebGL 落葉展示</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
     {
@@ -32,7 +32,12 @@
     </div>
   </div>
 
-  <!-- Top-left title badge -->
+  <!-- NHK TV broadcast-style top-left clock (stays visible in fullscreen ambient mode) -->
+  <div id="nhk-clock" class="nhk-clock" aria-label="現在時刻">
+    <span id="clock-hours">--</span><span class="clock-colon">:</span><span id="clock-minutes">--</span>
+  </div>
+
+  <!-- Title badge (positioned below NHK clock) -->
   <header id="title-overlay" class="ui-panel">
     <div class="title-eyebrow">GHIBLI AUTUMN · WEBGL</div>
     <h1>銀杏並木の午後</h1>
